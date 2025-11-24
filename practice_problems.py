@@ -13,8 +13,18 @@ Output: False
 """
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
+    """
+    I chose a **set** because sets store only unique values and allow O(1) average-time
+    lookup and insertion. As I iterate through the list, I check whether an ID
+    is already in the set — if so, it’s a duplicate. Runtime: O(n).
+    """
+    seen = set()
+    for pid in product_ids:
+        if pid in seen:
+            return True
+        seen.add(pid)
+    return False
+
 
 
 """
@@ -30,16 +40,26 @@ task_queue.add_task("Code review")
 task_queue.remove_oldest_task() → "Email follow-up"
 """
 
+from collections import deque
+
 class TaskQueue:
+    """
+    I chose a **queue implemented using deque** because it provides O(1) insertion
+    at the back and O(1) removal from the front. A normal list would make front-removal O(n),
+    which becomes inefficient as the task list grows.
+    """
+
     def __init__(self):
-        # Your initialization here
-        pass
+        self.queue = deque()
 
     def add_task(self, task):
-        pass
+        self.queue.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if not self.queue:
+            return None
+        return self.queue.popleft()
+
 
 
 """
@@ -56,11 +76,18 @@ tracker.get_unique_count() → 2
 """
 
 class UniqueTracker:
+    """
+    I chose a **set** because it automatically removes duplicates and supports O(1)
+    average-time insertion and membership checks. Tracking unique values becomes
+    as simple as storing every incoming value in a set and returning its length.
+    Runtime: O(1) per add, O(1) for count.
+    """
+
     def __init__(self):
-        pass
+        self.values = set()
 
     def add(self, value):
-        pass
+        self.values.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.values)
